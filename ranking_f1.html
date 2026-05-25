@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redirigiendo al Fantasy F1 2026</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
 
         * {
             margin: 0;
@@ -14,7 +14,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
             color: white;
             font-family: 'Roboto', sans-serif;
             height: 100vh;
@@ -26,129 +26,143 @@
             position: relative;
         }
 
-        /* Fondo con líneas de velocidad */
-        .speed-lines {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                transparent,
-                transparent 20px,
-                rgba(255, 0, 0, 0.08) 20px,
-                rgba(255, 0, 0, 0.08) 40px
-            );
-            animation: speedMove 1.5s linear infinite;
-            pointer-events: none;
-        }
-
-        @keyframes speedMove {
-            0% { background-position: 0 0; }
-            100% { background-position: -100px 0; }
-        }
-
-        .container {
-            text-align: center;
-            z-index: 10;
-        }
-
-        .logo {
-            font-size: 4.5rem;
-            font-weight: 700;
-            letter-spacing: 8px;
-            margin-bottom: 20px;
-            background: linear-gradient(90deg, #ff0000, #ffffff, #ff0000);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        .f1-header {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            color: #ff1801;
+            text-shadow: 0 0 20px rgba(255, 24, 1, 0.6);
         }
 
         .subtitle {
-            font-size: 1.4rem;
-            color: #ddd;
+            font-size: 1.5rem;
+            color: #cccccc;
+            margin-bottom: 50px;
+            letter-spacing: 4px;
+        }
+
+        .semaphore {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .light {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            border: 6px solid #111;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+            transition: all 0.3s ease;
+        }
+
+        .light.red {
+            background: #ff0000;
+            box-shadow: 0 0 40px #ff0000,
+                        inset 0 0 30px rgba(255,255,255,0.4);
+        }
+
+        .light.green {
+            background: #00ff00;
+            box-shadow: 0 0 50px #00ff00,
+                        inset 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        .info-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            min-height: 60px;
             margin-bottom: 40px;
-            letter-spacing: 3px;
+            text-align: center;
         }
 
-        .loading-container {
-            width: 380px;
-            margin: 0 auto;
+        .redirecting {
+            color: #ff1801;
+            animation: pulse 1.5s infinite;
         }
 
-        .progress-bar {
-            height: 8px;
-            background: #333;
-            border-radius: 50px;
-            overflow: hidden;
-            margin-bottom: 20px;
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
         }
 
-        .progress {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #ff0000, #ff4444);
-            box-shadow: 0 0 20px #ff0000;
-            animation: progressAnimation 2.8s ease-in-out forwards;
+        .manual-link {
+            position: absolute;
+            bottom: 40px;
+            color: #666;
+            text-decoration: none;
+            font-size: 1rem;
         }
 
-        @keyframes progressAnimation {
-            to {
-                width: 100%;
-            }
-        }
-
-        .car {
-            font-size: 4rem;
-            margin: 30px 0;
-            animation: drive 2.8s linear forwards;
-            display: inline-block;
-        }
-
-        @keyframes drive {
-            0% { transform: translateX(-150px); }
-            100% { transform: translateX(150px); }
-        }
-
-        .text {
-            font-size: 1.3rem;
-            margin-top: 20px;
-            color: #aaa;
-        }
-
-        .f1-red {
-            color: #ff0000;
+        .manual-link:hover {
+            color: #ff1801;
         }
     </style>
 </head>
 <body>
-    <div class="speed-lines"></div>
-    
-    <div class="container">
-        <div class="logo">FANTASY F1</div>
-        <div class="subtitle">TEMPORADA 2026</div>
-        
-        <div class="loading-container">
-            <div class="progress-bar">
-                <div class="progress"></div>
-            </div>
-        </div>
+    <div class="f1-header">FANTASY F1 2026</div>
+    <div class="subtitle">SEMÁFORO DE SALIDA</div>
 
-        <div class="car">🏎️</div>
-        
-        <p class="text">
-            Redirigiendo al <span class="f1-red">Ranking</span>...
-        </p>
+    <div class="semaphore" id="semaphore">
+        <div class="light" id="light1"></div>
+        <div class="light" id="light2"></div>
+        <div class="light" id="light3"></div>
+        <div class="light" id="light4"></div>
+        <div class="light" id="light5"></div>
     </div>
 
-    <!-- Redirección automática -->
+    <div class="info-text" id="message">
+        Preparando la salida...
+    </div>
+
+    <a href="https://miriquero.github.io/fantasy-f1-2026/ranking_f1.html" class="manual-link">
+        → Ir directamente al ranking
+    </a>
+
     <script>
-        setTimeout(() => {
-            window.location.href = "https://miriquero.github.io/fantasy-f1-2026/ranking_f1.html";
-        }, 2800);
+        const lights = [
+            document.getElementById('light1'),
+            document.getElementById('light2'),
+            document.getElementById('light3'),
+            document.getElementById('light4'),
+            document.getElementById('light5')
+        ];
+        
+        const message = document.getElementById('message');
+        const targetUrl = "https://miriquero.github.io/fantasy-f1-2026/ranking_f1.html";
+
+        // Secuencia del semáforo
+        function startSequence() {
+            let delay = 1000;
+
+            // Encender luces rojas una por una
+            lights.forEach((light, index) => {
+                setTimeout(() => {
+                    light.classList.add('red');
+                }, delay * (index + 1));
+            });
+
+            // Todas las luces en verde + mensaje final
+            setTimeout(() => {
+                lights.forEach(light => {
+                    light.classList.remove('red');
+                    light.classList.add('green');
+                });
+                
+                message.innerHTML = '¡LUCES APAGADAS!<br><span style="color:#00ff00; font-size:2rem;">¡ALLÁ VAMOS!</span>';
+                message.classList.add('redirecting');
+            }, 6000);
+
+            // Redirección
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 6500);
+        }
+
+        // Iniciar la animación al cargar
+        window.onload = startSequence;
     </script>
-</body>
-</html>
 </body>
 </html>
