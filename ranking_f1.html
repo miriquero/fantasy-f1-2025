@@ -2,9 +2,142 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=https://miriquero.github.io/fantasy-f1-2026/ranking_f1.html">
-    <title>Redirigiendo al torneo de 2026...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirigiendo | Fantasy F1 2026</title>
+    <style>
+        /* Estilos generales - Tema oscuro tipo F1 */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #15151e; /* Gris oscuro característico */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* Contenedor del semáforo */
+        .lights-container {
+            display: flex;
+            gap: 20px;
+            background: #000000;
+            padding: 25px 40px;
+            border-radius: 15px;
+            border: 2px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        /* Círculos del semáforo (apagados por defecto) */
+        .light {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #222;
+            box-shadow: inset 0 0 10px #000;
+            transition: all 0.1s ease;
+        }
+
+        /* Clase para cuando la luz roja se enciende */
+        .light.on {
+            background: #e10600; /* Rojo F1 */
+            box-shadow: 0 0 25px #e10600, inset 0 0 10px #ff4a4a;
+        }
+
+        /* Clase para cuando arranca (luces verdes opcionales) */
+        .light.go {
+            background: #00ff00;
+            box-shadow: 0 0 25px #00ff00;
+        }
+
+        /* Texto de estado dinámico */
+        #status-text {
+            color: #a0a0a0;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        /* Enlace de respaldo por si falla el JS */
+        .fallback {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #555;
+        }
+        
+        .fallback a {
+            color: #888;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
+
+    <h1>Calentando motores...</h1>
+
+    <!-- Semáforo de F1 -->
+    <div class="lights-container">
+        <div class="light" id="light1"></div>
+        <div class="light" id="light2"></div>
+        <div class="light" id="light3"></div>
+        <div class="light" id="light4"></div>
+        <div class="light" id="light5"></div>
+    </div>
+
+    <p id="status-text">Cargando grilla de la nueva temporada...</p>
+
+    <div class="fallback">
+        <p>¿No te redirige? Haz <a href="https://miriquero.github.io/fantasy-f1-2026/ranking_f1.html">clic aquí</a>.</p>
+    </div>
+
+    <script>
+        const lights = document.querySelectorAll('.light');
+        const statusText = document.getElementById('status-text');
+        const titleText = document.querySelector('h1');
+
+        // Secuencia de encendido: una luz roja por segundo
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                lights[i].classList.add('on');
+            }, (i + 1) * 1000); // 1000ms, 2000ms, 3000ms...
+        }
+
+        // Cambio de texto al cuarto segundo para dar expectativa
+        setTimeout(() => {
+            statusText.textContent = "Preparando redirección...";
+        }, 4000);
+
+        // ¡Luces apagadas y a correr! (A los 6 segundos)
+        setTimeout(() => {
+            lights.forEach(light => {
+                light.classList.remove('on');
+                light.classList.add('go'); // Las ponemos en verde un instante
+            });
+            
+            titleText.textContent = "¡LUCES APAGADAS!";
+            statusText.textContent = "¡Allá vamos!";
+            statusText.style.color = "#00ff00";
+
+            // Hacemos la redirección real medio segundo después de que se apagan las luces
+            setTimeout(() => {
+                window.location.href = "https://miriquero.github.io/fantasy-f1-2026/ranking_f1.html";
+            }, 500); 
+
+        }, 6000);
+    </script>
+
 </body>
 </html>
